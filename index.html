@@ -5,8 +5,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Evan Ishibashi</title>
+  <!-- Link previews read this tag, not content.js, so keep the two in step. -->
   <meta name="description"
-    content="Evan Ishibashi writes software, prints trading cards, plays violin and shoots hoops in New York City.">
+    content="Evan Ishibashi is a relationships person who became a software engineer. Everything he builds is for a specific place and the people in it.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
@@ -16,245 +17,98 @@
 </head>
 
 <body id="top">
+  <!-- The words on this page come from content.js. This file is only the frame. -->
   <header class="top">
     <a class="top__logo" href="#top"><img src="images/signaturelogo.png" alt="Evan Ishibashi"></a>
     <nav>
-      <ul class="nav__links">
-        <li><a href="#collection">Collection</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#contact">Say hi</a></li>
-      </ul>
+      <ul class="nav__links" id="nav"></ul>
     </nav>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero__text">
-        <p class="eyebrow">Evan Ishibashi &middot; New York City</p>
-        <h1><em>Evan</em> writes software, prints trading cards, plays violin and shoots hoops.</h1>
-        <p class="hero__sub">
-          Software engineer by trade. The rest I make for the fun of it.
-        </p>
-      </div>
+    <section class="hero" id="hero"></section>
+    <section class="work" id="work"></section>
+    <section class="about" id="about"></section>
+  </main>
 
-      <!-- Hover scenes. Each one is a link with a little animation on it.
-           See "hover scenes" in evansite.css for how to add another. -->
-      <div class="scenes">
-        <a class="scene scene--basketball" href="#whogotnext">
-          <svg class="scene__art" viewBox="0 0 420 300" aria-hidden="true" focusable="false">
+  <footer id="contact"></footer>
 
-            <!-- pole + backboard -->
-            <rect x="404" y="26" width="12" height="266" rx="5" fill="#6f7358"></rect>
-            <rect x="312" y="34" width="96" height="70" rx="4" fill="#fffdf3" stroke="#2f2f2f" stroke-width="3"></rect>
-            <rect x="330" y="58" width="44" height="34" rx="2" fill="none" stroke="#e2622a" stroke-width="3"></rect>
-            <rect x="328" y="105" width="24" height="7" rx="3" fill="#c4521f"></rect>
+  <noscript>
+    <p class="noscript">
+      Evan Ishibashi, software engineer in New York. This page needs JavaScript to show its content.
+      <a href="https://github.com/evan-ishibashi">GitHub</a> &middot;
+      <a href="https://www.linkedin.com/in/evanishibashi/">LinkedIn</a>
+    </p>
+  </noscript>
 
-            <!-- back of rim -->
-            <path d="M 248 112 A 42 9 0 0 1 332 112" fill="none" stroke="#c4521f" stroke-width="5" stroke-linecap="round"></path>
+  <!-- Hover scenes: a link with a little animation on it. content.js places one
+       by naming its template. See "Hover scenes" in evansite.css to add another. -->
+  <template id="scene-basketball">
+    <a class="scene scene--basketball" target="_blank" rel="noopener noreferrer">
+<svg class="scene__art" viewBox="0 0 420 300" aria-hidden="true" focusable="false">
 
-            <!-- back half of the net -->
-            <g class="bb-net bb-net-back">
-              <path d="M 253.6 107.5 L 270.9 167.5"></path>
-              <path d="M 269 104.2 L 279 165.7"></path>
-              <path d="M 290 103 L 290 165"></path>
-              <path d="M 311 104.2 L 301 165.7"></path>
-              <path d="M 326.4 107.5 L 309.1 167.5"></path>
-              <path d="M 256 135.2 A 34 7.4 0 0 1 324 135.2"></path>
-              <path d="M 263 155.5 A 27 6 0 0 1 317 155.5"></path>
-              <path d="M 268 170 A 22 5 0 0 1 312 170"></path>
-            </g>
+        <!-- pole + backboard -->
+        <rect x="404" y="26" width="12" height="266" rx="5" fill="#6f7358"></rect>
+        <rect x="312" y="34" width="96" height="70" rx="4" fill="#fffdf3" stroke="#2f2f2f" stroke-width="3"></rect>
+        <rect x="330" y="58" width="44" height="34" rx="2" fill="none" stroke="#e2622a" stroke-width="3"></rect>
+        <rect x="328" y="105" width="24" height="7" rx="3" fill="#c4521f"></rect>
 
-            <!-- the ball: nested groups keep the arc, the spin and the reset independent -->
-            <g transform="translate(70 240)">
-              <g class="bb-ball-x">
-                <g class="bb-ball-y">
-                  <g class="bb-ball">
-                    <circle r="19" fill="#e07b39" stroke="#8a4420" stroke-width="1.2"></circle>
-                    <g fill="none" stroke="#8a4420" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M 0.00 19.00 C 3.22 19.00 5.87 10.42 5.87 -0.00 C 5.87 -10.42 3.22 -19.00 0.00 -19.00"></path>
-                      <path d="M -18.88 2.12 C -19.26 -1.25 -11.05 -4.98 -0.69 -6.14 C 9.67 -7.31 18.50 -5.49 18.88 -2.12"></path>
-                      <path d="M 12.57 14.25 C 14.55 12.50 15.93 6.64 15.93 -0.00 C 15.93 -6.64 14.55 -12.50 12.57 -14.25"></path>
-                      <path d="M -12.57 14.25 C -10.72 15.88 -8.74 13.57 -7.64 8.49 C -6.54 3.41 -6.54 -3.41 -7.64 -8.49 C -8.74 -13.57 -10.72 -15.88 -12.57 -14.25"></path>
-                    </g>
-                  </g>
+        <!-- back of rim -->
+        <path d="M 248 112 A 42 9 0 0 1 332 112" fill="none" stroke="#c4521f" stroke-width="5" stroke-linecap="round"></path>
+
+        <!-- back half of the net -->
+        <g class="bb-net bb-net-back">
+          <path d="M 253.6 107.5 L 270.9 167.5"></path>
+          <path d="M 269 104.2 L 279 165.7"></path>
+          <path d="M 290 103 L 290 165"></path>
+          <path d="M 311 104.2 L 301 165.7"></path>
+          <path d="M 326.4 107.5 L 309.1 167.5"></path>
+          <path d="M 256 135.2 A 34 7.4 0 0 1 324 135.2"></path>
+          <path d="M 263 155.5 A 27 6 0 0 1 317 155.5"></path>
+          <path d="M 268 170 A 22 5 0 0 1 312 170"></path>
+        </g>
+
+        <!-- the ball: nested groups keep the arc, the spin and the reset independent -->
+        <g transform="translate(70 240)">
+          <g class="bb-ball-x">
+            <g class="bb-ball-y">
+              <g class="bb-ball">
+                <circle r="19" fill="#e07b39" stroke="#8a4420" stroke-width="1.2"></circle>
+                <g fill="none" stroke="#8a4420" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M 0.00 19.00 C 3.22 19.00 5.87 10.42 5.87 -0.00 C 5.87 -10.42 3.22 -19.00 0.00 -19.00"></path>
+                  <path d="M -18.88 2.12 C -19.26 -1.25 -11.05 -4.98 -0.69 -6.14 C 9.67 -7.31 18.50 -5.49 18.88 -2.12"></path>
+                  <path d="M 12.57 14.25 C 14.55 12.50 15.93 6.64 15.93 -0.00 C 15.93 -6.64 14.55 -12.50 12.57 -14.25"></path>
+                  <path d="M -12.57 14.25 C -10.72 15.88 -8.74 13.57 -7.64 8.49 C -6.54 3.41 -6.54 -3.41 -7.64 -8.49 C -8.74 -13.57 -10.72 -15.88 -12.57 -14.25"></path>
                 </g>
               </g>
             </g>
+          </g>
+        </g>
 
-            <!-- front half of the net, drawn over the ball so it falls *through* -->
-            <g class="bb-net bb-net-front">
-              <path d="M 332 112 L 312 170"></path>
-              <path d="M 326.4 116.5 L 309.1 172.5"></path>
-              <path d="M 311 119.8 L 301 174.3"></path>
-              <path d="M 290 121 L 290 175"></path>
-              <path d="M 269 119.8 L 279 174.3"></path>
-              <path d="M 253.6 116.5 L 270.9 172.5"></path>
-              <path d="M 248 112 L 268 170"></path>
-              <path d="M 256 135.2 A 34 7.4 0 0 0 324 135.2"></path>
-              <path d="M 263 155.5 A 27 6 0 0 0 317 155.5"></path>
-              <path d="M 268 170 A 22 5 0 0 0 312 170"></path>
-            </g>
+        <!-- front half of the net, drawn over the ball so it falls *through* -->
+        <g class="bb-net bb-net-front">
+          <path d="M 332 112 L 312 170"></path>
+          <path d="M 326.4 116.5 L 309.1 172.5"></path>
+          <path d="M 311 119.8 L 301 174.3"></path>
+          <path d="M 290 121 L 290 175"></path>
+          <path d="M 269 119.8 L 279 174.3"></path>
+          <path d="M 253.6 116.5 L 270.9 172.5"></path>
+          <path d="M 248 112 L 268 170"></path>
+          <path d="M 256 135.2 A 34 7.4 0 0 0 324 135.2"></path>
+          <path d="M 263 155.5 A 27 6 0 0 0 317 155.5"></path>
+          <path d="M 268 170 A 22 5 0 0 0 312 170"></path>
+        </g>
 
-            <!-- front of rim -->
-            <path d="M 248 112 A 42 9 0 0 0 332 112" fill="none" stroke="#e2622a" stroke-width="5" stroke-linecap="round"></path>
+        <!-- front of rim -->
+        <path d="M 248 112 A 42 9 0 0 0 332 112" fill="none" stroke="#e2622a" stroke-width="5" stroke-linecap="round"></path>
 
-            <text class="bb-score" x="356" y="212" text-anchor="middle" font-size="22" font-weight="700" fill="#6b7a3a">+2</text>
-          </svg>
-          <span class="scene__label">Who Got Next?</span>
-        </a>
-      </div>
-    </section>
+        <text class="bb-score" x="356" y="212" text-anchor="middle" font-size="22" font-weight="700" fill="#6b7a3a">+2</text>
+      </svg>
+      <span class="scene__label"></span>
+    </a>
+  </template>
 
-    <section class="collection" id="collection">
-      <div class="section-head">
-        <h2>The collection</h2>
-        <p>Things I&rsquo;ve built and things I do, numbered like the cards I print.</p>
-      </div>
-
-      <!-- No. 001 gets the wide slot -->
-      <article class="card card--feature" id="recollection">
-        <a class="fan" href="https://recollection.studio" target="_blank" rel="noopener noreferrer"
-          aria-label="Recollection Studio, opens in a new tab">
-          <img class="fan__card fan__card--1" src="images/cards/battle.jpg" alt="" width="600" height="840" loading="lazy">
-          <img class="fan__card fan__card--2" src="images/cards/comic.jpg" alt="" width="600" height="840" loading="lazy">
-          <img class="fan__card fan__card--3" src="images/cards/wedding.jpg" alt="" width="600" height="840" loading="lazy">
-          <img class="fan__card fan__card--4" src="images/cards/sports.jpg"
-            alt="Four sample trading cards in different styles: battle, comic, elegant and vintage sports" width="600"
-            height="840" loading="lazy">
-        </a>
-        <div class="card__body">
-          <p class="card__no">No. 001 &middot; Booth, camera, printer, code</p>
-          <h3>Recollection Studio</h3>
-          <p class="card__lede">A photo booth that turns every guest into their own numbered trading card.</p>
-          <p>
-            You fill out your card in line, strike a pose, and a real camera takes the shot. About a minute later
-            the card is in your hand, and scanning the back brings the photo to life on your phone.
-          </p>
-          <p>
-            I built the whole thing, from the tethered camera and the printer pipeline to the card frames
-            themselves, and ran it at my own 32nd birthday.
-          </p>
-          <p class="tags">Python &middot; Tethered Canon R50 &middot; Dye-sub printing &middot; Card design</p>
-          <a class="card__cta" href="https://recollection.studio" target="_blank"
-            rel="noopener noreferrer">recollection.studio</a>
-        </div>
-      </article>
-
-      <div class="grid">
-        <article class="card card--violin" id="violin">
-          <div class="card__art card__art--violin" aria-hidden="true">
-            <svg viewBox="0 0 420 236" focusable="false">
-              <!-- fingerboard, bridge and four strings, seen from the player's side -->
-              <rect x="-10" y="70" width="300" height="96" rx="6" fill="#2b2622"></rect>
-              <path d="M 330 62 Q 350 118 330 174" fill="none" stroke="#8a4420" stroke-width="7" stroke-linecap="round">
-              </path>
-              <g class="vn-strings" fill="none" stroke="#d9c9a3" stroke-linecap="round">
-                <line class="vn-string vn-string--1" x1="-10" y1="84" x2="440" y2="72" stroke-width="2.6"></line>
-                <line class="vn-string vn-string--2" x1="-10" y1="106" x2="440" y2="102" stroke-width="2.2"></line>
-                <line class="vn-string vn-string--3" x1="-10" y1="130" x2="440" y2="134" stroke-width="1.8"></line>
-                <line class="vn-string vn-string--4" x1="-10" y1="152" x2="440" y2="164" stroke-width="1.4"></line>
-              </g>
-              <!-- the bow -->
-              <g class="vn-bow">
-                <line x1="372" y1="-30" x2="372" y2="266" stroke="#f1ead6" stroke-width="5"></line>
-                <line x1="384" y1="-30" x2="384" y2="266" stroke="#6b3a1c" stroke-width="5" stroke-linecap="round">
-                </line>
-              </g>
-            </svg>
-          </div>
-          <div class="card__body">
-            <p class="card__no">No. 002 &middot; Music</p>
-            <h3>Violin</h3>
-            <p>
-              The one thing here with no code in it. Most recently: a couple of pieces at a wedding.
-            </p>
-            <p class="card__soon">Videos landing here soon.</p>
-          </div>
-        </article>
-
-        <article class="card" id="whogotnext">
-          <a class="card__art" href="https://whogotnext.netlify.app/" target="_blank" rel="noopener noreferrer"
-            tabindex="-1" aria-hidden="true">
-            <img src="images/whogotnext.png" alt="" width="1313" height="714" loading="lazy">
-          </a>
-          <div class="card__body">
-            <p class="card__no">No. 003 &middot; Built for the gym</p>
-            <h3>Who Got Next?</h3>
-            <p>
-              Every week my friend Alvin tracked who had next for thirty-plus players at pickup, on pen and paper.
-              So I built a queue and scorekeeper, and I use it every week.
-            </p>
-            <p class="tags">TypeScript &middot; React</p>
-            <a class="card__cta" href="https://whogotnext.netlify.app/" target="_blank"
-              rel="noopener noreferrer">Open the app</a>
-          </div>
-        </article>
-
-        <article class="card" id="basketball">
-          <div class="card__art card__art--video">
-            <iframe src="https://www.youtube.com/embed/-kA7JVYl2MA?si=F3rxHI6gav-0WY-L"
-              title="Computer vision basketball shot tracker demo" loading="lazy"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen></iframe>
-          </div>
-          <div class="card__body">
-            <p class="card__no">No. 004 &middot; Computer vision</p>
-            <h3>Shot Tracker</h3>
-            <p>
-              I wanted my shooting percentage without doing the counting, so I trained a YOLO model on thousands of
-              photos I labeled by hand. It calls makes and misses on video it has never seen.
-            </p>
-            <p class="tags">Python &middot; OpenCV &middot; YOLO</p>
-          </div>
-        </article>
-
-        <article class="card" id="ask-pastor-kim">
-          <a class="card__art" href="https://ask-pastor-kim.netlify.app/" target="_blank" rel="noopener noreferrer"
-            tabindex="-1" aria-hidden="true">
-            <img src="images/ask-pastor-kim.png" alt="" width="1893" height="885" loading="lazy">
-          </a>
-          <div class="card__body">
-            <p class="card__no">No. 005 &middot; For my church</p>
-            <h3>Ask Pastor Kim</h3>
-            <p>
-              My church&rsquo;s website holds more than ten years of resources. This chatbot finds the right one,
-              using semantic search over the whole archive, re-indexed every week.
-            </p>
-            <p class="tags">Python &middot; FastAPI &middot; Pinecone &middot; OpenAI API</p>
-            <a class="card__cta" href="https://ask-pastor-kim.netlify.app/" target="_blank"
-              rel="noopener noreferrer">Ask it something</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <img class="about__photo" src="images/IMG_9477.JPG" alt="Evan Ishibashi" width="1346" height="1346" loading="lazy">
-      <div class="about__text">
-        <h2>About me</h2>
-        <p>
-          I started out recruiting at Google, then sold adtech software at a startup, then made a complete pivot
-          into software engineering. I&rsquo;ve been loving it ever since.
-        </p>
-        <p>
-          Away from my desk you&rsquo;ll catch me shooting hoops, surfing, snowboarding, or with a violin under my
-          chin.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer id="contact">
-    <div class="contact">
-      <h2>Say hi</h2>
-      <div class="contact__links">
-        <a href="https://github.com/evan-ishibashi" class="fa fa-github" target="_blank" rel="noopener noreferrer"
-          aria-label="GitHub"></a>
-        <a href="https://www.linkedin.com/in/evanishibashi/" class="fa fa-linkedin" target="_blank"
-          rel="noopener noreferrer" aria-label="LinkedIn"></a>
-      </div>
-    </div>
-  </footer>
+  <script src="content.js"></script>
   <script src="evansite.js"></script>
 </body>
 
