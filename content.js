@@ -119,7 +119,7 @@ window.SITE = {
     personal: {
       before: "Basketball, surfing, snowboarding, and ",
       linkText: "violin, occasionally at weddings",
-      linkHref: "",
+      linkHref: "https://www.youtube.com/watch?v=cfFHnaCzdK8",
       after: ".",
     },
   },
