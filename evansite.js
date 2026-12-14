@@ -71,27 +71,29 @@ function renderNav() {
   });
 }
 
+function buildScene(spec, fallbackName) {
+  const template = document.getElementById(spec.template);
+  const scene = template.content.firstElementChild.cloneNode(true);
+  scene.href = spec.href;
+  external(scene);
+  const label = scene.querySelector('.scene__label');
+  if (spec.label) {
+    label.textContent = spec.label;
+  } else {
+    label.remove();
+    scene.setAttribute('aria-label', 'Open ' + fallbackName);
+  }
+  return scene;
+}
+
 function renderHero() {
   const hero = document.getElementById('hero');
-  const text = el('div', 'hero__text');
-  text.append(el('p', 'eyebrow', site.hero.eyebrow));
-  text.append(el('h1', null, site.hero.headline));
-  text.append(el('p', 'hero__sub', site.hero.subline));
-  hero.append(text);
-
-  const card = site.hero.card;
-  if (card) {
-    const link = el('a', 'hero__card');
-    link.href = card.href;
-    const img = el('img');
-    img.src = card.image;
-    img.alt = card.alt;
-    img.width = 600;
-    img.height = 840;
-    link.append(img);
-    link.append(el('span', 'hero__caption', card.caption));
-    hero.append(link);
-  }
+  hero.append(el('h1', 'hero__name', site.hero.name));
+  site.hero.scenes.forEach(function (spec, i) {
+    const scene = buildScene(spec, spec.label);
+    scene.classList.add('hero__scene', 'hero__scene--' + (i + 1));
+    hero.append(scene);
+  });
 }
 
 function renderProject(project) {
@@ -121,19 +123,7 @@ function renderProject(project) {
     visuals.append(media(item));
   });
 
-  if (project.scene) {
-    const template = document.getElementById(project.scene.template);
-    const scene = template.content.firstElementChild.cloneNode(true);
-    scene.href = project.scene.href;
-    const label = scene.querySelector('.scene__label');
-    if (project.scene.label) {
-      label.textContent = project.scene.label;
-    } else {
-      label.remove();
-      scene.setAttribute('aria-label', 'Open ' + project.title);
-    }
-    body.append(scene);
-  }
+  if (project.scene) body.append(buildScene(project.scene, project.title));
 
   article.append(visuals, body);
 

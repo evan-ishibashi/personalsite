@@ -11,16 +11,15 @@ window.SITE = {
     { label: "Contact", href: "#contact" },
   ],
 
+  // The first screen: the name, with an animated picture-link on each side.
+  // Each scene names a <template> in index.html and says where a click goes.
   hero: {
-    eyebrow: "Evan Ishibashi · Software engineer · New York",
-    headline: "I'm a relationships person who became a software engineer.",
-    subline: "Everything I build is for a specific place and the people in it.",
-    card: {
-      image: "images/recollection/card-001.jpg",
-      alt: "A trading card titled Evan's 32nd, showing Evan between his mom and dad, all three laughing. It is numbered No. 001.",
-      caption: "No. 001. The first card my photo booth ever printed: me and my parents.",
-      href: "#recollection",
-    },
+    name: "Evan Ishibashi",
+    scenes: [
+      { template: "scene-violin", label: "Violin", href: "https://www.youtube.com/watch?v=cfFHnaCzdK8" },
+      { template: "scene-basketball", label: "Who Got Next?", href: "#whogotnext" },
+      { template: "scene-photobooth", label: "Recollection Studio", href: "#recollection" },
+    ],
   },
 
   work: {
@@ -60,6 +59,12 @@ window.SITE = {
             label: "The photo on a printed card coming to life as a short moving clip.",
             caption: "…and then it moves.",
           },
+          {
+            type: "image",
+            src: "images/recollection/card-001.jpg",
+            alt: "A trading card titled Evan's 32nd, showing Evan between his mom and dad, all three laughing. It is numbered No. 001.",
+            caption: "No. 001",
+          },
         ],
       },
       {
@@ -74,8 +79,6 @@ window.SITE = {
         media: [
           { type: "image", src: "images/whogotnext.png", alt: "The Who Got Next app: two team rosters, a game clock at 20:00 and a numbered queue of players waiting." },
         ],
-        // label: "" keeps the scene as a quiet picture-link with no caption under it
-        scene: { template: "scene-basketball", href: "https://whogotnext.netlify.app/", label: "" },
       },
       {
         id: "ask-pastor-kim",
