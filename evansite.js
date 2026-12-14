@@ -1,14 +1,3 @@
-const work = document.getElementById('work-section');
-
-work.addEventListener('click', function (e){
-  if(e.target.dataset.url){
-    window.open(e.target.dataset.url);
-  }
-
-
-})
-
-
 // Hover scenes. Clicking one follows its link, so the animation is driven
 // from here instead: it plays on hover, on keyboard focus, and once when the
 // scene first scrolls into view — which is how it gets seen on a phone,
