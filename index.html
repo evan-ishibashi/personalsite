@@ -5,30 +5,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Evan Ishibashi</title>
+  <!-- Link previews read this tag, not content.js, so keep the two in step. -->
+  <meta name="description"
+    content="Evan Ishibashi is a software engineer in New York. Everything he builds is for a specific place and the people in it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap">
   <link rel="stylesheet" href="evansite.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 
-<body>
-  <header>
-    <button class="logo">
-      <a href="index.html" class="pic"><img src="images/signaturelogo.png" alt="home"></a>
-    </button>
+<body id="top">
+  <!-- The words on this page come from content.js. This file is only the frame. -->
+  <header class="top">
+    <a class="top__logo" href="#top"><img src="images/signaturelogo.png" alt="Evan Ishibashi"></a>
     <nav>
-      <ul class="nav__links">
-        <li><a href="#workheader">Work</a></li>
-        <li><a href="#aboutheader">About</a></li>
-        <li><a href="#contactme">Contact</a></li>
-      </ul>
+      <ul class="nav__links" id="nav"></ul>
     </nav>
   </header>
-  <h1><i>Evan</i> is a software engineer, based in New York City. </h1>
 
-  <!-- Hover scenes. Each one is a link with a little animation on it.
-       See "hover scenes" in evansite.css for how to add another. -->
-  <div class="scenes">
-    <a class="scene scene--basketball" href="#whogotnext">
-      <svg class="scene__art" viewBox="0 0 420 300" aria-hidden="true" focusable="false">
+  <main>
+    <section class="hero" id="hero"></section>
+    <section class="work" id="work"></section>
+    <section class="about" id="about"></section>
+  </main>
+
+  <footer id="contact"></footer>
+
+  <noscript>
+    <p class="noscript">
+      Evan Ishibashi, software engineer in New York. This page needs JavaScript to show its content.
+      <a href="https://github.com/evan-ishibashi">GitHub</a> &middot;
+      <a href="https://www.linkedin.com/in/evanishibashi/">LinkedIn</a>
+    </p>
+  </noscript>
+
+  <!-- Hover scenes: a link with a little animation on it. content.js places one
+       by naming its template. See "Hover scenes" in evansite.css to add another. -->
+  <template id="scene-basketball">
+    <a class="scene scene--basketball">
+<svg class="scene__art" viewBox="0 0 420 300" aria-hidden="true" focusable="false">
 
         <!-- pole + backboard -->
         <rect x="404" y="26" width="12" height="266" rx="5" fill="#6f7358"></rect>
@@ -87,102 +104,141 @@
 
         <text class="bb-score" x="356" y="212" text-anchor="middle" font-size="22" font-weight="700" fill="#6b7a3a">+2</text>
       </svg>
-      <span class="scene__label">Who Got Next?</span>
+      <span class="scene__label"></span>
     </a>
-  </div>
-  <div class="work">
-    <a id="workheader"></a>
-    <h2><b>Work</b></h2>
-    <div id="work-section" class="mywork">
-      <div id="ask-pastor-kim">
-        <b data-url="https://ask-pastor-kim.netlify.app/">Ask Pastor Kim AI Chatbot</b>
-        <img src="images/ask-pastor-kim.png" alt="ask-pastor-kim-website"
-          data-url="https://ask-pastor-kim.netlify.app/" data-name='ask-pastor-kim'>
-        <br>
-        <br>
-        <p>A GPT-powered assistant that helps church members find relevant information instantly</p>
-        <br>
-        <p>Python | FastAPI | Pinecone | OpenAI API | GitHub Actions | BeautifulSoup</p>
-        <br>
-        <p>My church has a website with over 10 years worth of resources, so I thought that I could leverage AI to help users find resources quickly and through an AI Chat bot.</p>
-        <br>
-        <p>
-          Built a semantic search chatbot using OpenAI embeddings and Pinecone vector search to answer questions about church events, ministries, and resources. Trained on scraped and cleaned data from the church website, then fine-tuned the UX for natural language interactions. Scheduled weekly scraping and indexing via GitHub Actions to keep the chatbot up to date.
+  </template>
 
-          Try it out yourself! Ask it something like "Tell me about Lighthouse"
-        </p>
-        <br>
-        <hr>
-      </div>
-      <div id="whogotnext">
-        <b data-url="https://whogotnext.netlify.app/">Who Got Next?</b>
-        <img src="images/whogotnext.png" alt="whogotnext-website"
-          data-url="https://whogotnext.netlify.app/" data-name='Whogotnext'>
-        <br>
-        <br>
-        <p>Basketball Game Scheduler and Score Keeper</p>
-        <br>
-        <p>TypeScript | React</p>
-        <br>
-        <p>Solving a real-life problem: Tracking who is on next at pick-up basketball, and score keeping.</p>
-        <br>
-        <p>
-          I absolutely love this application because I personally benefit from it every week when
-          I play basketball at church. I painfully watched as my friend Alvin
-          kept track of the order of over 30 people for who was playing next -
-          all on pen and paper. That's when the lightbulb went off in my head to build an app
-          that kept it all organized.
-        </p>
-        <br>
-        <hr>
-      </div>
-      <div id="basketball">
-        <b>Computer Vision Basketball Shot Tracker</b>
-        <iframe src="https://www.youtube.com/embed/-kA7JVYl2MA?si=F3rxHI6gav-0WY-L"
-          title="YouTube video player" frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen></iframe>
-        <br>
-        <br>
-        <p>Using Computer Vision and Machine Learning to Track Basketball Shot Makes / Misses</p>
-        <br>
-        <p>OpenCV | YOLO | Python | Machine Learning </p>
-        <br>
-        <p>I wanted to have technology track my basketball shooting percentage for me, so I built
-          an application that could do it for me using computer vision and machine learning. I Leveraged
-          a deep learning object recognition model called YOLO, and trained it
-          on 1000s of photos that I manually labeled. Combined with OpenCV, the model
-        was able to make real-time inference on my shot attempts and makes on a video the model had never seen before.</p>
-        <br>
-        <hr>
-      </div>
-    </div>
-  </div>
-  <div class="about">
-    <a id="aboutheader">
-      <h2><b>About Me</b></h2>
+  <template id="scene-violin">
+    <a class="scene scene--violin">
+      <svg class="scene__art" viewBox="0 0 420 300" aria-hidden="true" focusable="false">
+        <!-- notes, in page space so they drift straight up -->
+        <g fill="#2f2f2f" stroke="#2f2f2f" stroke-linecap="round" stroke-linejoin="round">
+          <g transform="translate(262 150)">
+            <g class="vn-note vn-note--1">
+              <ellipse cx="0" cy="0" rx="8" ry="6" transform="rotate(-22)" stroke="none"></ellipse>
+              <path d="M 7 -2 L 7 -34 C 12 -30 19 -27 19 -17" fill="none" stroke-width="3"></path></g>
+          </g>
+          <g transform="translate(300 118)">
+            <g class="vn-note vn-note--2">
+              <ellipse cx="0" cy="0" rx="8" ry="6" transform="rotate(-22)" stroke="none"></ellipse>
+              <ellipse cx="26" cy="-6" rx="8" ry="6" transform="rotate(-22 26 -6)" stroke="none"></ellipse>
+              <path d="M 7 -2 L 7 -34 L 33 -40 L 33 -8" fill="none" stroke-width="3"></path>
+              <path d="M 7 -34 L 33 -40" fill="none" stroke-width="6"></path></g>
+          </g>
+          <g transform="translate(246 96)">
+            <g class="vn-note vn-note--3">
+              <ellipse cx="0" cy="0" rx="7" ry="5.2" transform="rotate(-22)" stroke="none"></ellipse>
+              <path d="M 6 -2 L 6 -30 C 10 -27 16 -24 16 -15" fill="none" stroke-width="2.6"></path></g>
+          </g>
+        </g>
+
+        <!-- the violin, drawn upright and leaned back -->
+        <g transform="translate(180 170) rotate(-28)">
+          <!-- chinrest -->
+          <ellipse cx="-23" cy="62" rx="17" ry="11" fill="#2b2622"></ellipse>
+          <!-- body: upper bout, the C-shaped waist between its two corners, lower bout -->
+          <path fill="#c06a32" stroke="#6b3414" stroke-width="2.5" stroke-linejoin="round" d="M 0 -78
+            C 20 -78 35 -66 35 -48 C 35 -36 31 -28 31 -22
+            C 22 -20 19 -10 19 -2 C 19 8 24 16 35 18
+            C 35 24 45 32 45 48 C 45 68 26 80 0 80
+            C -26 80 -45 68 -45 48 C -45 32 -35 24 -35 18
+            C -24 16 -19 8 -19 -2 C -19 -10 -22 -20 -31 -22
+            C -31 -28 -35 -36 -35 -48 C -35 -66 -20 -78 0 -78 Z"></path>
+          <!-- f-holes -->
+          <path d="M 15 2 C 20 9 9 20 14 28" fill="none" stroke="#3a1d0c" stroke-width="2.4" stroke-linecap="round"></path>
+          <path d="M -15 2 C -20 9 -9 20 -14 28" fill="none" stroke="#3a1d0c" stroke-width="2.4" stroke-linecap="round"></path>
+          <!-- pegbox, pegs and scroll -->
+          <g stroke="#2b2622" stroke-width="3.6" stroke-linecap="round">
+            <path d="M -5 -165 L -16 -167"></path>
+            <path d="M -5 -155 L -16 -157"></path>
+            <path d="M 5 -160 L 16 -162"></path>
+            <path d="M 5 -150 L 16 -152"></path>
+          </g>
+          <rect x="-6" y="-170" width="12" height="24" rx="3" fill="#c06a32" stroke="#6b3414" stroke-width="2"></rect>
+          <circle cx="0" cy="-175" r="8" fill="#c06a32" stroke="#6b3414" stroke-width="2"></circle>
+          <circle cx="0" cy="-175" r="3" fill="#6b3414"></circle>
+          <!-- fingerboard, tailpiece, bridge -->
+          <path d="M -4.5 -148 L 4.5 -148 L 8 -4 L -8 -4 Z" fill="#2b2622"></path>
+          <path d="M -6 42 L 6 42 L 9 70 L -9 70 Z" fill="#2b2622"></path>
+          <circle cx="0" cy="79" r="3" fill="#2b2622"></circle>
+          <rect x="-13" y="20" width="26" height="4.5" rx="1.5" fill="#ead9b5" stroke="#6b3414" stroke-width="1"></rect>
+          <!-- strings -->
+          <g stroke="#f3ead2" stroke-width="1.1" stroke-linecap="round">
+            <path d="M -3 -148 L -6 42"></path>
+            <path d="M -1 -148 L -2 42"></path>
+            <path d="M 1 -148 L 2 42"></path>
+            <path d="M 3 -148 L 6 42"></path>
+          </g>
+          <!-- the bow, across the strings between fingerboard and bridge -->
+          <g class="vn-bow">
+            <path d="M -168 9 L 118 9" stroke="#e9dfc4" stroke-width="2.4" stroke-linecap="round"></path>
+            <path d="M -172 8 C -120 -1 40 -1 122 3" fill="none" stroke="#6b3a1c" stroke-width="3.2" stroke-linecap="round"></path>
+            <path d="M -173 3 L -164 10 L -173 10 Z" fill="#6b3a1c" stroke="#6b3a1c" stroke-width="2" stroke-linejoin="round"></path>
+            <rect x="104" y="2" width="18" height="9" rx="2" fill="#2b2622"></rect>
+          </g>
+        </g>
+      </svg>
+      <span class="scene__label"></span>
     </a>
-    <p id="bio">
-      After spending my early career in recruiting at Google and selling Adtech Software at a startup, I decided to make
-      a complete pivot into software engineering and have been loving it.
-      <br><br>
-      While I'm away from my desk, you'll catch me shooting hoops, surfing or snowboarding.
-    </p>
-    <img src="images/IMG_9477.JPG" alt="evanpic">
-  </div>
+  </template>
+
+  <template id="scene-photobooth">
+    <a class="scene scene--photobooth">
+      <svg class="scene__art" viewBox="0 0 420 300" aria-hidden="true" focusable="false">
+        <defs>
+          <!-- the card only exists below the printer's slot -->
+          <clipPath id="pb-slot">
+            <rect x="250" y="203" width="130" height="110"></rect>
+          </clipPath>
+        </defs>
+
+        <!-- camera on its stand -->
+        <rect x="104" y="166" width="12" height="106" fill="#6f7358"></rect>
+        <rect x="68" y="268" width="84" height="11" rx="5.5" fill="#6f7358"></rect>
+        <rect x="86" y="58" width="48" height="26" rx="6" fill="#2f2f2f"></rect>
+        <rect x="34" y="76" width="152" height="94" rx="13" fill="#2f2f2f"></rect>
+        <rect x="34" y="76" width="30" height="94" rx="13" fill="#55584a"></rect>
+        <rect x="148" y="68" width="24" height="10" rx="4" fill="#c4521f"></rect>
+        <circle cx="116" cy="124" r="34" fill="#55584a" stroke="#fffdf3" stroke-width="3"></circle>
+        <circle class="pb-lens" cx="116" cy="124" r="22" fill="#1c1b17"></circle>
+        <circle cx="107" cy="115" r="6" fill="#ffffff" opacity="0.35"></circle>
+        <path class="pb-flash" fill="#fff3b0" stroke="#e0a53a" stroke-width="2" stroke-linejoin="round"
+          d="M 110 12 L 117 36 L 139 24 L 127 46 L 151 53 L 127 60 L 139 82 L 117 70 L 110 94 L 103 70 L 81 82 L 93 60 L 69 53 L 93 46 L 81 24 L 103 36 Z">
+        </path>
+
+        <!-- tether from camera to printer -->
+        <path d="M 186 148 C 222 148 204 196 240 196" fill="none" stroke="#2f2f2f" stroke-width="2.6"
+          stroke-linecap="round"></path>
+
+        <!-- printer -->
+        <rect x="238" y="146" width="152" height="84" rx="10" fill="#fffdf3" stroke="#2f2f2f" stroke-width="3"></rect>
+        <path d="M 238 172 L 390 172" stroke="#2f2f2f" stroke-width="2"></path>
+        <rect x="254" y="156" width="44" height="7" rx="3.5" fill="#dcd9b6"></rect>
+        <circle class="pb-light" cx="372" cy="159" r="4.5" fill="#abba7e" stroke="#2f2f2f" stroke-width="1.5"></circle>
+        <rect x="262" y="198" width="102" height="10" rx="5" fill="#2f2f2f"></rect>
+
+        <!-- the trading card it prints -->
+        <g clip-path="url(#pb-slot)">
+          <g transform="translate(280 110)">
+            <g class="pb-card">
+              <rect x="0" y="0" width="66" height="92" rx="5" fill="#fffdf3" stroke="#2f2f2f" stroke-width="2"></rect>
+              <rect x="7" y="7" width="52" height="8" rx="2" fill="#2f2f2f"></rect>
+              <rect x="7" y="19" width="52" height="46" fill="#5d6f8f"></rect>
+              <circle cx="33" cy="37" r="9" fill="#efe3cf"></circle>
+              <path d="M 15 65 C 15 51 23 48 33 48 C 43 48 51 51 51 65 Z" fill="#efe3cf"></path>
+              <circle cx="15" cy="67" r="8.5" fill="#2e7d5b" stroke="#fffdf3" stroke-width="1.5"></circle>
+              <rect x="28" y="71" width="31" height="4.5" rx="2" fill="#2f2f2f"></rect>
+              <rect x="28" y="80" width="22" height="3.5" rx="1.75" fill="#8f8f7c"></rect>
+            </g>
+          </g>
+        </g>
+      </svg>
+      <span class="scene__label"></span>
+    </a>
+  </template>
+
+  <script src="content.js"></script>
+  <script src="evansite.js"></script>
 </body>
-<footer>
-  <div class="contact">
-    <a id="contactme">
-      <h3>Connect with me:</h3>
-    </a>
-    <div>
-      <a href="https://github.com/evan-ishibashi" class="fa fa-github" target="_blank" rel="noopener noreferrer"></a>
-      <a href="https://www.linkedin.com/in/evanishibashi/" class="fa fa-linkedin" target="_blank"
-        rel="noopener noreferrer"></a>
-    </div>
-  </div>
-</footer>
-<script src="evansite.js"></script>
 
 </html>
